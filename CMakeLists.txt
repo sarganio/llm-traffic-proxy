@@ -10,6 +10,8 @@ find_package(Threads REQUIRED)
 
 add_library(proxy_core STATIC
     src/socket.cpp
+    src/tunnel.cpp
+    src/http_parser.cpp
 )
 
 target_include_directories(proxy_core
@@ -40,8 +42,14 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(googletest)
 
     enable_testing()
-    add_executable(proxy_tests tests/test_sanity.cpp)
+    add_executable(proxy_tests
+        tests/test_socket.cpp
+        tests/test_tunnel.cpp
+        tests/test_http_parser.cpp
+    )
     target_link_libraries(proxy_tests PRIVATE proxy_core GTest::gtest_main)
+    target_compile_options(proxy_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
     include(GoogleTest)
     gtest_discover_tests(proxy_tests)
 endif()

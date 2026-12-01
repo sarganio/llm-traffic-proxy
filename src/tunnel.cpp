@@ -1,6 +1,7 @@
 #include "proxy/socket.hpp"
 #include <thread>
 #include <iostream>
+#include "proxy/constants.hpp"
 
 namespace proxy
 {
@@ -11,7 +12,7 @@ namespace proxy
 
             try
             {
-                std::array<std::byte, 8192> buffer;
+                std::array<std::byte, DEFAULT_BUFFER_SIZE> buffer;
                 ptrdiff_t dataSize;
                 while (true)
                 {
@@ -33,7 +34,6 @@ namespace proxy
     }
     void relay_bidirectional(Socket &client, Socket &upstream)
     {
-        std::array<std::byte, 8192> buffers;
         std::jthread toClientThread(forward_one_way, std::ref(upstream), std::ref(client));
         forward_one_way(client, upstream);
     }

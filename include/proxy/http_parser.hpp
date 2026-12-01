@@ -30,5 +30,4 @@ namespace proxy
     };
 
     [[nodiscard]] ParseResult parse_http_request_head(std::span<const std::byte> buffer);
-bool isResValid(std::vector<std::string_view> &firstLineVec);
 }

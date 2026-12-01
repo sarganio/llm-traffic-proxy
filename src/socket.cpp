@@ -127,10 +127,12 @@ namespace proxy
 
     void Socket::shutdown_write() const
     {
-        int shutdownStatus = ::shutdown(_fd, SHUT_WR) < 0;
-        if (shutdownStatus == ENOTCONN)
-            return;
-        throw std::system_error(errno, std::generic_category(), std::string("recv"));
+        if (::shutdown(_fd, SHUT_WR) < 0)
+        {
+            if (errno == ENOTCONN)
+                return;
+            throw std::system_error(errno, std::generic_category(), std::string("shutdown"));
+        }
     }
 
 }

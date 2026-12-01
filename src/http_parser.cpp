@@ -1,5 +1,5 @@
 #include "proxy/http_parser.hpp"
-#include "constants.hpp"
+constexpr std::size_t DEFAULT_BUFFER_SIZE = 8192;
 
 #include <algorithm>
 #include <array>
