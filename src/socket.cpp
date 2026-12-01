@@ -121,10 +121,8 @@ namespace proxy
                 }
                 throw std::system_error(errno, std::generic_category(), std::string("recv"));
             }
-            break;
+            return bytesRecieved;
         }
-
-        return bytesRecieved;
     }
 
     void Socket::shutdown_write() const
